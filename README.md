@@ -132,6 +132,53 @@ Build the project in this order:
 4. **Production and deployment:** background processing, retries, security review, quality evaluation, monitoring, and deployment.
 
 See [ROADMAP.md](ROADMAP.md) for the implementation tasks and completion criteria for each phase.
+## Download the project
+
+**Clone it with Git:**
+
+```bash
+git clone https://github.com/Ali-Khoso/book-rag-assistant.git
+cd book-rag-assistant
+```
+
+**Or download it without Git:** click the green **Code** button at the top of this page, choose **Download ZIP**, extract it and open the `book-rag-assistant-main` folder.
+
+
+## Run it on your computer
+
+You need Python 3.12, Node.js 20.9 or newer, and a free [Supabase](https://supabase.com/dashboard) project. The commands are for Windows PowerShell.
+
+1. **Set up Supabase.** In the SQL Editor, run the five files in `supabase/migrations/` in order, from `0001` to `0005`. Then follow Step 2 of [Phase 1 Setup](docs/PHASE_1_SETUP.md) to allow sign-in from `http://localhost:3000`.
+
+2. **Add your keys.** From the project folder, copy the example files, then fill in your Supabase URL and keys. The secret key goes only in `backend/.env`.
+
+   ```powershell
+   Copy-Item frontend/.env.example frontend/.env.local
+   Copy-Item backend/.env.example backend/.env
+   ```
+
+3. **Start the backend.** The `setup_local_llm` line downloads the free local answer model, so the first run takes a while.
+
+   ```powershell
+   cd backend
+   py -3.12 -m venv .venv
+   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+   .\.venv\Scripts\python.exe -m scripts.setup_local_llm
+   .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+   ```
+
+4. **Start the frontend** in a second terminal, from the project folder:
+
+   ```powershell
+   cd frontend
+   npm.cmd install
+   npm.cmd run dev
+   ```
+
+5. Open http://localhost:3000, create an account, upload a PDF, wait for **Ready**, then choose **Ask book**.
+
+To use OpenAI instead of the local model, see [Phase 3 Setup](docs/PHASE_3_SETUP.md).
+
 ## Phase 1 implementation
 
 Phase 1 provides the starter application foundation:
